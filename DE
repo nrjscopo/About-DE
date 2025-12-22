@@ -1,1 +1,419 @@
+#SQL
+#Hadoop    (Hadoop Architecture & Components)
+#Hive 
+#Kafka 
+#NoSQL DataBase: MongoDB & Cassandra
+#Apache Spark
+#Apache Airflow
+#Databricks
+#Data Warehouse, Data Lake and Data Mart
+#Snowflake 
+#AWS Cloud
+#Apache Iceberg
+#Apache Hudi 
+#Apache Flink   
 
+
+
+
+************************************************************###What is SQL***********************************************************
+It is a standard language used to work with databases.
+SQL is used to store, retrieve, update, and delete data in a relational database (data organized in tables).
+
+Common databases that use SQL:
+
+MySQL
+
+PostgreSQL
+
+SQLite
+
+Microsoft SQL Server
+
+Oracle Database
+
+**Database → a collection of tables
+**Table → rows and columns (like a spreadsheet)
+**Row (record) → one entry
+**Column (field) → one type of data (name, age, etc.)
+
+Important SQL Categories
+DDL (Data Definition Language): CREATE, ALTER, DROP
+DML (Data Manipulation Language): INSERT, UPDATE, DELETE
+DQL (Data Query Language): SELECT
+DCL (Data Control Language): GRANT, REVOKE
+
+
+Why SQL is Important
+Used in websites, apps, and games
+Essential for backend development
+Key skill for data science and analytics
+Easy to learn, very powerful
+
+************************************************************###Apache Hadoop***********************************************************
+Apache Hadoop is an open-source framework used to store and process very large amounts of data (big data) across many computers (called nodes) in a distributed way.
+It is designed to be:
+Scalable – works from a few machines to thousands
+Fault-tolerant – data is safe even if a machine fails
+Cost-effective – runs on normal hardware
+
+#Hadoop follows a Master–Slave architecture.
+
+There are two main layers:
+*Storage layer → HDFS
+*Processing layer → YARN + MapReduce
+
+Core Hadoop Components
+1. HDFS (Hadoop Distributed File System)- Used for storing data.
+
+Main parts:
+NameNode (Master)
+Stores metadata (file names, locations, permissions)
+Does not store actual data
+
+DataNode (Slave)
+Stores the actual data blocks
+Sends heartbeat signals to NameNode
+
+Secondary NameNode
+Helps in checkpointing metadata
+Not a backup NameNode (common misconception)
+
+
+Key features:
+Large files are split into blocks (default: 128 MB)
+Each block is replicated (default: 3 copies)
+High fault tolerance
+
+2. YARN (Yet Another Resource Negotiator)- Used for resource management.
+Main parts:
+ResourceManager
+Manages cluster resources (CPU, memory)
+
+NodeManager
+Runs on each node and manages resources locally
+
+ApplicationMaster
+Manages a specific application’s execution
+
+Why YARN is important:
+Allows multiple processing engines (not just MapReduce)
+Improves scalability and efficiency
+
+3. MapReduce- Used for data processing.
+Two main phases:
+Map
+Takes input data and converts it into key-value pairs
+
+Reduce
+Processes and aggregates those key-value pairs
+
+Example:
+Word count in a huge text file
+Map → counts words locally
+Reduce → sums total counts
+
+
+************************************************************###Hive***********************************************************
+Apache Hive is a data warehouse tool (Its a tool not a warehouse) used for big data analytics.
+It lets you analyze large datasets stored in Hadoop using a SQL-like language called HiveQL (HQL).
+Apache Hive is built on top of Hadoop and is designed to:
+Convert SQL-like queries into MapReduce, Tez, or Spark jobs
+Read large datasets from HDFS, cloud storage, or other big-data systems
+Make big data analysis easier for people who know SQL
+
+Key Components
+HiveQL (HQL): SQL-like query language
+Metastore: Stores table schemas and metadata
+Driver: Manages the query lifecycle
+Compiler & Optimizer: Converts queries into execution plans
+Execution Engine: Runs jobs on Hadoop (MapReduce/Tez/Spark)
+
+How Hive Works (Simple Flow)
+User writes a query in HiveQL
+Hive parses and validates the query
+Query is converted into Hadoop jobs
+Jobs run on the cluster
+Results are returned to the user
+
+Features
+SQL-like syntax (easy to learn)
+Handles huge datasets (TBs or PBs)
+Supports partitioning and bucketing
+Works with ORC, Parquet, Avro, Text formats
+Can connect with BI tools (Tableau, Power BI)
+
+Advantages
+No need to write complex Java code
+Scalable and fault-tolerant
+Integrates well with the Hadoop ecosystem
+Good for batch processing
+
+Limitations
+Not for real-time queries
+Higher latency compared to traditional databases
+Not suitable for OLTP (transactions)
+
+
+
+************************************************************###Kafka***********************************************************
+Apache Kafka is an open-source, distributed event-streaming platform used to handle large amounts of data in real time.
+Big companies use Kafka for things like tracking user activity, processing transactions, monitoring systems, and powering real-time dashboards.
+
+Core concepts 
+Producer- An application that sends data (events/messages) to Kafka.
+
+Consumer- An application that reads data from Kafka.
+
+Topic- A named stream of events (like a category or channel).
+
+Partition- Topics are split into partitions so Kafka can scale and process data in parallel.
+
+Broker- A Kafka server that stores and serves data.
+
+Cluster- A group of brokers working together.
+
+Offset- A position number that tracks where a consumer is in a topic.
+
+
+
+************************************************************###NoSQL DataBase: MongoDB & Cassandra***********************************************************
+NoSQL databases are non-relational databases designed to handle large volumes of unstructured or semi-structured data. Unlike traditional SQL databases:
+They don’t require a fixed schema.
+They scale horizontally across multiple servers.
+They are often optimized for high performance and availability.
+
+Types of NoSQL databases include:
+Document-based → MongoDB → Type: Document-oriented NoSQL database, Data stored as JSON-like documents (BSON internally). Flexible schema: each document can have different fields.Strongly supports CRUD operations (Create, Read, Update, Delete).
+Column-based → Cassandra  Type: Column-family NoSQL database (wide-column store), Inspired by Google Bigtable and Amazon Dynamo. Designed for high availability, scalability, and fault tolerance. Uses CQL (Cassandra Query Language) similar to SQL syntax.
+Key-Value → Redis, DynamoDB
+Graph-based → Neo4j
+
+
+
+************************************************************###Apache Spark***********************************************************
+Apache Spark is an open-source, distributed computing system designed for big data processing. It allows you to process large amounts of data quickly
+by distributing the computation across many computers (nodes) in a cluster.
+Think of it like having a team of workers: instead of one person doing all the work, Spark splits the job among many workers so it gets done much faster.
+
+2. Key Features of Spark
+Speed: Spark processes data in memory (RAM), which is much faster than writing/reading from disk like traditional systems such as Hadoop MapReduce.
+Ease of Use: Spark supports multiple programming languages including Python, Java, Scala, and R. You can write programs using simple APIs.
+
+Advanced Analytics: Supports not just batch processing, but also:
+Streaming data (real-time data processing)
+Machine learning (MLlib library)
+Graph processing (GraphX library)
+SQL queries (Spark SQL)
+Fault Tolerance: If a node fails, Spark can recover lost data using resilient distributed datasets (RDDs).
+
+When to Use Spark
+Large-scale data processing (TBs or PBs)
+Real-time analytics (like monitoring social media or logs)
+Machine learning at scale
+ETL pipelines (Extract, Transform, Load)
+
+
+Spark vs Hadoop MapReduce  
+Feature	                           Spark	                                      Hadoop MapReduce
+Speed	                             Fast (in-memory)	                          Slower (disk-based)
+Ease of Use	                       Easy APIs in multiple languages	          Harder, mainly Java
+Real-time Processing	             Yes (Streaming)	                            No (Batch only)
+Advanced Analytics	                ML, Graph, SQL                                 Limited
+
+
+************************************************************###Apache Airflow***********************************************************
+Apache Airflow is an open-source platform used to programmatically create, schedule, and monitor workflows. Essentially, it helps you automate tasks and data pipelines.
+Think of it as a “workflow orchestrator” — instead of manually running scripts or jobs, Airflow lets you define a sequence of tasks and manages when and how they run.
+Key Concepts
+DAG (Directed Acyclic Graph)
+A DAG is a collection of tasks with a defined order.
+“Directed” means tasks flow in a specific direction.
+“Acyclic” means there are no loops — you can’t have a task that eventually leads back to itself.
+
+Tasks
+A task is a single unit of work, like running a Python script, moving files, or querying a database.
+
+Operators
+Operators define what a task does.
+Examples:
+PythonOperator → runs Python code
+BashOperator → runs a shell command
+EmailOperator → sends an email
+SparkSubmitOperator → runs a Spark job
+
+Scheduler
+Airflow’s scheduler decides when to run tasks based on the DAG’s schedule.
+
+Executor
+Executes the tasks. There are different types like LocalExecutor, CeleryExecutor, etc., depending on whether you want to run tasks on one machine or scale across many.
+
+XComs (Cross-Communication)
+A way for tasks to share data with each other in a DAG.
+
+Why Use Airflow?
+Automates repetitive tasks (ETL jobs, ML pipelines, reporting).
+Provides visibility into workflow execution via a web UI.
+Makes it easy to retry failed tasks.
+Enables scaling workflows to many machines.
+
+************************************************************###Databricks***********************************************************
+Databricks is a cloud-based platform for big data and AI, designed to unify data engineering, data science, machine learning, and analytics. It was founded by the creators of Apache Spark, so it’s deeply optimized for large-scale data processing.
+At its core, Databricks helps organizations store, process, and analyze huge amounts of data efficiently and build AI/ML models faster.
+Common Uses of Databricks
+Data Engineering: Transforming and cleaning raw data at scale.
+Data Science & ML: Building, training, and deploying predictive models.
+Business Intelligence: Creating dashboards and analytics from large datasets.
+Streaming Analytics: Real-time processing of live data streams.
+
+Why Companies Use Databricks
+Handles big data efficiently.
+Simplifies collaboration between engineers, scientists, and analysts.
+Makes it easier to deploy AI/ML models in production.
+Reduces the need for complex data pipelines across multiple tools.
+
+
+************************************************************###Data Warehouse, Data Lake and Data Mart***********************************************************
+A Data Warehouse (DW) is a centralized repository that stores structured data from multiple sources in an organized way, optimized for analysis and reporting.
+Key Features:
+Stores structured data (tables, rows, columns).
+Data is cleaned, transformed, and organized (ETL: Extract, Transform, Load).
+Optimized for reporting, business intelligence (BI), and analytics.
+Usually supports historical data for trend analysis.
+Example Use:
+A retail company stores sales data, customer data, and inventory in a data warehouse. They can run queries like: “Which product sold the most last year?”
+Popular Tools:
+Amazon Redshift, Snowflake, Google BigQuery, Microsoft Azure Synapse.
+
+
+A Data Lake is a storage repository that can hold all types of data: structured, semi-structured (JSON, XML), and unstructured (images, videos, logs). It stores raw data in its original form until needed.
+Key Features:
+Stores raw, unprocessed data.
+Can handle large volumes of data (big data).
+Supports advanced analytics, AI, and machine learning.
+Flexible schema (schema-on-read) – you define structure when you read data.
+Example Use:
+A social media platform stores user posts, images, videos, and clickstream data in a data lake. Data scientists later analyze it to build AI models or insights.
+
+Popular Tools:
+Amazon S3, Hadoop HDFS, Azure Data Lake, Google Cloud Storage.
+
+
+
+
+A Data Mart is a subset of a data warehouse, designed for a specific business line or department (like sales, finance, or marketing).
+Key Features:
+Focused on a specific domain or department.
+Smaller and faster to query than a full data warehouse.
+Can be dependent (fed from a data warehouse) or independent (fed directly from source systems).
+Example Use:
+The finance team creates a data mart with only accounting, expense, and revenue data to generate monthly financial reports quickly.
+
+In short:
+Data Lake = Big pool of raw data.
+Data Warehouse = Organized, structured data for analysis.
+Data Mart = Small slice of a data warehouse for a specific department.
+
+
+Key Differences
+Feature	                Data Warehouse	                         Data Lake	                                          Data Mart
+Data Type	                  Structured	                    Structured, semi-structured, unstructured	             Structured (subset of DW)
+Purpose	              Reporting & analysis                  	Advanced analytics, AI/ML                            	Department-specific reporting
+Storage	                    Organized, structured tables	            Raw data, large scale	                             Subset of DW
+Processing                	ETL (pre-processed)	                ELT (processed at read time)                           	ETL (from DW)
+Users                     	Analysts, decision-makers               	Data scientists, engineers                     	Departmental teams
+
+
+
+************************************************************###Snowflake***********************************************************
+
+Snowflake is a cloud-based data warehousing platform that allows organizations to store, manage, and analyze large amounts of structured and semi-structured data.
+Unlike traditional databases, it is fully managed in the cloud, meaning you don’t have to worry about hardware, scaling, or infrastructure.
+It works on AWS, Azure, and Google Cloud.
+
+Key Features of Snowflake
+Cloud-Native Architecture
+Designed specifically for the cloud, not just a traditional database moved to the cloud.
+Scales automatically to handle large workloads.
+
+Separation of Compute and Storage
+Storage (where your data lives) and compute (where queries run) are independent.
+This allows multiple teams to run queries at the same time without slowing each other down.
+
+Support for Structured & Semi-Structured Data
+Works with structured data like CSV or SQL tables.
+Can also handle semi-structured data like JSON, Avro, Parquet, or XML.
+
+Zero Management
+No need to manage servers, indexes, or tuning. Snowflake handles this automatically.
+
+Secure & Governed
+Built-in encryption, access control, and compliance features for enterprise use.
+
+
+
+How Snowflake Works (Architecture Basics)
+Snowflake has three main layers:
+Database Storage – where all your data is stored in a compressed, optimized format.
+
+Compute (Virtual Warehouses) – clusters of compute resources that process queries. You can spin them up or down as needed.
+
+Cloud Services Layer – handles authentication, metadata management, query parsing, and optimization.
+
+Key advantage: You can run multiple virtual warehouses on the same data simultaneously, without them interfering with each other.
+
+
+
+***********************************************************###AWS***********************************************************
+
+AWS (Amazon Web Services) is a cloud computing platform that provides a wide range of services like storage, computing, databases, analytics, and machine learning.
+In data engineering, AWS is widely used to store, process, and analyze large amounts of data without the need to manage physical servers.
+
+Why AWS is Important for Data Engineering
+Scalability: Can handle small to huge datasets without worrying about infrastructure.
+Flexibility: Supports multiple data formats, pipelines, and tools.
+Cost Efficiency: Pay only for what you use.
+Integration: Works with analytics, AI/ML, and real-time processing tools.
+Reliability & Security: Offers managed services with built-in security and backups.
+
+Key AWS Services for Data Engineering
+a. Data Storage
+Amazon S3: Object storage for raw and processed data (data lake).
+Amazon RDS: Managed relational database service (PostgreSQL, MySQL).
+Amazon DynamoDB: NoSQL database for high-speed, low-latency storage.
+Amazon Redshift: Data warehouse for structured data analytics.
+
+b. Data Processing
+AWS Glue: ETL (Extract, Transform, Load) service to prepare data for analytics.
+Amazon EMR: Managed Hadoop/Spark cluster for big data processing.
+AWS Lambda: Serverless compute for event-driven data transformations.
+
+c. Data Streaming / Real-Time
+Amazon Kinesis: Collects and processes streaming data in real-time.
+Amazon MSK (Managed Kafka): For real-time data pipelines.
+
+d. Data Analytics & BI
+Amazon Athena: Query S3 data using SQL (serverless).
+Amazon QuickSight: Visualization and reporting tool.
+Redshift Spectrum: Query data directly from S3 without moving it.
+
+e. Orchestration & Workflow
+AWS Step Functions: Coordinate ETL jobs and workflows.
+AWS Data Pipeline: Automates data movement and transformation.
+
+
+
+Common Data Engineering Workflow on AWS
+Ingest: Collect data using S3, Kinesis, or Data Migration Service.
+Store: Keep raw data in S3, structured data in Redshift/DynamoDB.
+Process & Transform: Use Glue, EMR, or Lambda to clean, enrich, and transform data.
+Analyze: Run SQL queries in Athena or Redshift; visualize in QuickSight.
+Orchestrate: Automate pipeline execution using Step Functions or Data Pipeline.
+
+Real-Life Example
+Suppose a company wants to track user activity on its website:
+Ingest: Data from the website is sent to Kinesis in real-time.
+Store: Raw logs are saved in S3.
+Process: Glue transforms raw logs into structured format.
+Analyze: Redshift stores processed data, QuickSight visualizes trends.
+Orchestrate: Entire workflow runs automatically with Step Functions.
